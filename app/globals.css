@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f4ee;
+  --card: #fffdf8;
+  --ink: #1d1c19;
+  --muted: #6b6860;
+  --line: #e2ded3;
+  --accent: #0d5c4b;
+  --accent-soft: #e3efe9;
+  --warn: #8a5300;
+  --warn-soft: #fbf0dc;
+  --mark: #fff1b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141412;
+    --card: #1c1c19;
+    --ink: #ecebe6;
+    --muted: #a19e94;
+    --line: #34332e;
+    --accent: #6fcfb2;
+    --accent-soft: #17312a;
+    --warn: #f0b75c;
+    --warn-soft: #33270f;
+    --mark: #4a3f12;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-mark: var(--mark);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+.src-flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }

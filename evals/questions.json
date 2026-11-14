@@ -1,0 +1,599 @@
+{
+ "about": "Hand-written test set. Every expected source was checked by reading the paragraph in the RBI direction. 'expect' lists acceptable sources (any one retrieved counts as a hit). 'facts' are what a correct answer must say. Types: factual = wording close to the source; paraphrase = everyday wording; hinglish = Hindi-English mix; asof = answer depends on the date; upcoming = issued but not yet in force; withdrawn = asks about a withdrawn circular; unanswerable = not in the corpus, the right answer is 'I don't know / not covered'.",
+ "today": "2026-11-15",
+ "questions": [
+  {
+   "id": "f01",
+   "type": "factual",
+   "q": "Within how many days must a bank close a credit card after the cardholder requests closure?",
+   "expect": [
+    {
+     "doc": 13155,
+     "para": "19"
+    }
+   ],
+   "facts": [
+    "seven working days",
+    "subject to payment of all dues"
+   ]
+  },
+  {
+   "id": "f02",
+   "type": "factual",
+   "q": "What happens to a credit card that has not been used for more than one year?",
+   "expect": [
+    {
+     "doc": 13155,
+     "para": "20"
+    }
+   ],
+   "facts": [
+    "closure initiated after intimating the cardholder",
+    "closed if no reply within 30 days, subject to dues",
+    "credit information companies updated within 30 days"
+   ]
+  },
+  {
+   "id": "f03",
+   "type": "factual",
+   "q": "How often must banks carry out periodic updation of KYC for high, medium and low risk customers?",
+   "expect": [
+    {
+     "doc": 13141,
+     "para": "42"
+    }
+   ],
+   "facts": [
+    "at least once every two years for high risk",
+    "once every eight years for medium risk",
+    "once every 10 years for low risk"
+   ]
+  },
+  {
+   "id": "f04",
+   "type": "factual",
+   "q": "At what times are banks and their recovery agents not allowed to call borrowers for recovery of overdue loans?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "445"
+    }
+   ],
+   "facts": [
+    "not before 8:00 a.m.",
+    "not after 7:00 p.m."
+   ]
+  },
+  {
+   "id": "f05",
+   "type": "factual",
+   "q": "What compensation is a complainant entitled to if a credit information complaint is not resolved in time?",
+   "expect": [
+    {
+     "doc": 13154,
+     "para": "35"
+    }
+   ],
+   "facts": [
+    "₹100 per calendar day",
+    "if not resolved within thirty calendar days of filing"
+   ]
+  },
+  {
+   "id": "f06",
+   "type": "factual",
+   "q": "Which functions can a bank not outsource?",
+   "expect": [
+    {
+     "doc": 13139,
+     "para": "15"
+    }
+   ],
+   "facts": [
+    "core management functions",
+    "internal audit and compliance",
+    "decisions on KYC compliance for opening deposit accounts",
+    "loan sanction",
+    "management of investment portfolio"
+   ]
+  },
+  {
+   "id": "f07",
+   "type": "factual",
+   "q": "What is the minimum cooling-off period for a digital loan and what does the borrower pay to exit?",
+   "expect": [
+    {
+     "doc": 13156,
+     "para": "11"
+    }
+   ],
+   "facts": [
+    "not less than one day",
+    "exit by paying principal and proportionate APR",
+    "without any penalty"
+   ]
+  },
+  {
+   "id": "f08",
+   "type": "factual",
+   "q": "When is a customer entitled to zero liability for an unauthorised electronic banking transaction?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "67"
+    },
+    {
+     "doc": 13140,
+     "para": "70"
+    }
+   ],
+   "facts": [
+    "contributory fraud / negligence / deficiency on the part of the bank",
+    "third party breach reported within three working days"
+   ]
+  },
+  {
+   "id": "f09",
+   "type": "factual",
+   "q": "Above what outstanding amount can a borrower be classified as a wilful defaulter?",
+   "expect": [
+    {
+     "doc": 13144,
+     "para": "3"
+    }
+   ],
+   "facts": [
+    "₹25 lakh and above"
+   ]
+  },
+  {
+   "id": "f10",
+   "type": "factual",
+   "q": "Who is a large defaulter under the RBI directions?",
+   "expect": [
+    {
+     "doc": 13144,
+     "para": "3"
+    }
+   ],
+   "facts": [
+    "outstanding of ₹1 crore and above",
+    "suit filed or account classified doubtful or loss"
+   ]
+  },
+  {
+   "id": "f11",
+   "type": "factual",
+   "q": "Can a bank take a term deposit from a new locker hirer to cover locker rent?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "226"
+    }
+   ],
+   "facts": [
+    "yes, at allotment",
+    "covering three years' rent and charges for breaking open the locker"
+   ]
+  },
+  {
+   "id": "f12",
+   "type": "factual",
+   "q": "Must term deposits of individuals of ₹1 crore and below have a premature withdrawal option?",
+   "expect": [
+    {
+     "doc": 13157,
+     "para": "10"
+    }
+   ],
+   "facts": [
+    "yes, they shall have premature withdrawal facility"
+   ]
+  },
+  {
+   "id": "f13",
+   "type": "factual",
+   "q": "During which hours may a card-issuer's representatives contact customers?",
+   "expect": [
+    {
+     "doc": 13155,
+     "para": "11"
+    }
+   ],
+   "facts": [
+    "only between 10:00 hrs and 19:00 hrs"
+   ]
+  },
+  {
+   "id": "f14",
+   "type": "factual",
+   "q": "What is an unsolicited credit card?",
+   "expect": [
+    {
+     "doc": 13155,
+     "para": "5"
+    }
+   ],
+   "facts": [
+    "issued without a specific written or digital request",
+    "renewal or replacement is not unsolicited"
+   ]
+  },
+  {
+   "id": "f15",
+   "type": "factual",
+   "q": "How long is the review period after a borrower defaults, under the framework for resolution of stressed assets?",
+   "expect": [
+    {
+     "doc": 13145,
+     "para": "6"
+    }
+   ],
+   "facts": [
+    "thirty days from the date of default or credit event"
+   ]
+  },
+  {
+   "id": "f16",
+   "type": "factual",
+   "q": "What must the video recording of a V-CIP session contain?",
+   "expect": [
+    {
+     "doc": 13141,
+     "para": "27"
+    }
+   ],
+   "facts": [
+    "live GPS co-ordinates (geo-tagging)",
+    "date and time stamp"
+   ]
+  },
+  {
+   "id": "f17",
+   "type": "factual",
+   "q": "Can floating rate borrowers switch to an external benchmark linked rate without charges?",
+   "expect": [
+    {
+     "doc": 13149,
+     "para": "41"
+    }
+   ],
+   "facts": [
+    "yes for borrowers eligible to prepay without pre-payment charges",
+    "only reasonable administrative / legal costs"
+   ]
+  },
+  {
+   "id": "p01",
+   "type": "paraphrase",
+   "q": "My bank's collection agent keeps phoning me at 9 at night about my overdue EMI. Is that allowed?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "445"
+    }
+   ],
+   "facts": [
+    "no: calls after 7:00 p.m. for recovery are not allowed"
+   ]
+  },
+  {
+   "id": "p02",
+   "type": "paraphrase",
+   "q": "I want to get rid of my credit card. How long can the bank keep it open after I ask?",
+   "expect": [
+    {
+     "doc": 13155,
+     "para": "19"
+    }
+   ],
+   "facts": [
+    "seven working days",
+    "dues must be paid"
+   ]
+  },
+  {
+   "id": "p03",
+   "type": "paraphrase",
+   "q": "Someone used my debit card online without my permission and I told the bank the next day. Do I lose the money?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "67"
+    },
+    {
+     "doc": 13140,
+     "para": "70"
+    }
+   ],
+   "facts": [
+    "zero liability when reported within three working days (third-party breach)"
+   ]
+  },
+  {
+   "id": "p04",
+   "type": "paraphrase",
+   "q": "The credit bureau still shows a loan I closed, and my complaint has been ignored for six weeks. What am I owed?",
+   "expect": [
+    {
+     "doc": 13154,
+     "para": "35"
+    }
+   ],
+   "facts": [
+    "₹100 per calendar day after thirty calendar days"
+   ]
+  },
+  {
+   "id": "p05",
+   "type": "paraphrase",
+   "q": "Can I back out of a loan I took through an app right after taking it?",
+   "expect": [
+    {
+     "doc": 13156,
+     "para": "11"
+    }
+   ],
+   "facts": [
+    "yes, during the cooling-off period",
+    "pay principal and proportionate APR, no penalty"
+   ]
+  },
+  {
+   "id": "p06",
+   "type": "paraphrase",
+   "q": "If I'm a low risk customer, how often will my bank make me redo KYC?",
+   "expect": [
+    {
+     "doc": 13141,
+     "para": "42"
+    }
+   ],
+   "facts": [
+    "once every 10 years"
+   ]
+  },
+  {
+   "id": "h01",
+   "type": "hinglish",
+   "q": "credit card band karwane mein bank kitne din le sakta hai?",
+   "expect": [
+    {
+     "doc": 13155,
+     "para": "19"
+    }
+   ],
+   "facts": [
+    "seven working days"
+   ]
+  },
+  {
+   "id": "h02",
+   "type": "hinglish",
+   "q": "recovery agent raat ko 9 baje call kar sakta hai kya?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "445"
+    }
+   ],
+   "facts": [
+    "no, not after 7:00 p.m."
+   ]
+  },
+  {
+   "id": "h03",
+   "type": "hinglish",
+   "q": "high risk customer ka KYC kitne saal mein update karna padta hai?",
+   "expect": [
+    {
+     "doc": 13141,
+     "para": "42"
+    }
+   ],
+   "facts": [
+    "at least once every two years"
+   ]
+  },
+  {
+   "id": "h04",
+   "type": "hinglish",
+   "q": "loan app se loan liya, turant wapas karna hai, penalty lagegi kya?",
+   "expect": [
+    {
+     "doc": 13156,
+     "para": "11"
+    }
+   ],
+   "facts": [
+    "no penalty during cooling-off period",
+    "pay principal and proportionate APR"
+   ]
+  },
+  {
+   "id": "a01",
+   "type": "asof",
+   "asOf": "2026-08-01",
+   "q": "Who must approve a bank's policy on penal charges for not maintaining minimum balance in savings accounts?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "160"
+    }
+   ],
+   "facts": [
+    "the Board of the bank"
+   ]
+  },
+  {
+   "id": "a02",
+   "type": "asof",
+   "asOf": "2026-11-15",
+   "q": "Who must approve a bank's policy on penal charges for not maintaining minimum balance in savings accounts?",
+   "expect": [
+    {
+     "doc": 13140,
+     "para": "160"
+    }
+   ],
+   "facts": [
+    "the Board or a Committee to which the Board has delegated powers"
+   ]
+  },
+  {
+   "id": "a03",
+   "type": "asof",
+   "asOf": "2025-12-10",
+   "q": "Do the KYC directions require banks to upload KYC records to CKYCR when establishing an account-based relationship (paragraph 65)?",
+   "expect": [],
+   "facts": [
+    "paragraph 65 on sharing KYC information with CKYCR was inserted with effect from December 29, 2025, so it was not in the directions on this date"
+   ],
+   "mustNot": [
+    {
+     "doc": 13141,
+     "para": "65"
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "type": "asof",
+   "asOf": "2026-11-15",
+   "q": "Do the KYC directions require banks to upload KYC records to CKYCR when establishing an account-based relationship?",
+   "expect": [
+    {
+     "doc": 13141,
+     "para": "65"
+    }
+   ],
+   "facts": [
+    "yes, paragraph 65 (inserted w.e.f. December 29, 2025)"
+   ]
+  },
+  {
+   "id": "u01",
+   "type": "upcoming",
+   "q": "Do banks have to follow expected credit loss (ECL) based provisioning now?",
+   "expect": [
+    {
+     "doc": 13400,
+     "para": "2"
+    },
+    {
+     "doc": 13400,
+     "para": "3"
+    }
+   ],
+   "facts": [
+    "the new Asset Classification, Provisioning and Income Recognition Directions, 2026 come into force from April 1, 2027",
+    "until then the 2025 IRACP Directions continue to apply"
+   ]
+  },
+  {
+   "id": "u02",
+   "type": "upcoming",
+   "q": "When does a credit card account become a non-performing asset?",
+   "expect": [
+    {
+     "doc": 13146,
+     "para": "42"
+    }
+   ],
+   "facts": [
+    "when the minimum amount due is not paid fully within 90 days from the payment due date"
+   ]
+  },
+  {
+   "id": "w01",
+   "type": "withdrawn",
+   "q": "What does the Master Direction - Know Your Customer (KYC) Direction, 2016 say about periodic updation?",
+   "expect": [
+    {
+     "doc": 13141,
+     "para": "42"
+    }
+   ],
+   "withdrawn": "Master Direction - Know Your Customer (KYC) Direction, 2016",
+   "facts": [
+    "the 2016 Master Direction has been withdrawn",
+    "current rule: 2 / 8 / 10 years by risk"
+   ]
+  },
+  {
+   "id": "w02",
+   "type": "withdrawn",
+   "q": "Are the Reserve Bank of India (Digital Lending) Directions, 2025 still applicable to banks?",
+   "expect": [
+    {
+     "doc": 13156
+    }
+   ],
+   "withdrawn": "Reserve Bank of India (Digital Lending) Directions, 2025",
+   "facts": [
+    "withdrawn",
+    "digital lending rules for commercial banks now sit in the Credit Facilities Directions, 2025"
+   ]
+  },
+  {
+   "id": "w03",
+   "type": "withdrawn",
+   "q": "What does circular DoR.MCS.REC.28/01.01.001/2023-24 on penal charges in loan accounts require?",
+   "expect": [
+    {
+     "doc": 13140
+    }
+   ],
+   "withdrawn": "DoR.MCS.REC.28/01.01.001/2023-24",
+   "facts": [
+    "the circular is withdrawn",
+    "penal charges now governed by the Responsible Business Conduct Directions, 2025"
+   ]
+  },
+  {
+   "id": "n01",
+   "type": "unanswerable",
+   "q": "What is RBI's current repo rate?",
+   "expect": [],
+   "facts": [
+    "not covered by these directions"
+   ]
+  },
+  {
+   "id": "n02",
+   "type": "unanswerable",
+   "q": "What is the per-transaction limit for UPI payments?",
+   "expect": [],
+   "facts": [
+    "not covered by these directions"
+   ]
+  },
+  {
+   "id": "n03",
+   "type": "unanswerable",
+   "q": "What are SEBI's KYC rules for mutual fund investors?",
+   "expect": [],
+   "facts": [
+    "not covered: SEBI rules are outside this corpus"
+   ]
+  },
+  {
+   "id": "n04",
+   "type": "unanswerable",
+   "q": "How do I file my income tax return for FY 2025-26?",
+   "expect": [],
+   "facts": [
+    "not covered"
+   ]
+  },
+  {
+   "id": "n05",
+   "type": "unanswerable",
+   "q": "What KYC rules apply to NBFCs?",
+   "expect": [],
+   "facts": [
+    "this assistant covers directions for commercial banks only; NBFC directions are not indexed"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,678 @@
+{
+ "summary": {
+  "config": "keyword",
+  "chunks": 5145,
+  "overall": {
+   "n": 35,
+   "hit1": 46,
+   "hit5": 66,
+   "mrr": 0.562
+  },
+  "byType": {
+   "factual": {
+    "n": 17,
+    "hit1": 65,
+    "hit5": 76,
+    "mrr": 0.715
+   },
+   "paraphrase": {
+    "n": 6,
+    "hit1": 17,
+    "hit5": 33,
+    "mrr": 0.25
+   },
+   "hinglish": {
+    "n": 4,
+    "hit1": 0,
+    "hit5": 50,
+    "mrr": 0.25
+   },
+   "asof": {
+    "n": 3,
+    "hit1": 67,
+    "hit5": 100,
+    "mrr": 0.833
+   },
+   "upcoming": {
+    "n": 2,
+    "hit1": 50,
+    "hit5": 50,
+    "mrr": 0.5
+   },
+   "withdrawn": {
+    "n": 3,
+    "hit1": 33,
+    "hit5": 67,
+    "mrr": 0.5
+   }
+  },
+  "asOfLeaks": [],
+  "withdrawnDetected": "3/3",
+  "medianMs": 2,
+  "unanswerableTopScores": [
+   12.603,
+   13.495,
+   20.3,
+   15.881,
+   12.3
+  ],
+  "answerableTopScoreMin": 8.723
+ },
+ "rows": [
+  {
+   "id": "f01",
+   "type": "factual",
+   "query": "Within how many days must a bank close a credit card after the cardholder requests closure?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 19 (part 2)",
+   "topScore": 35.61845802689893,
+   "ms": 348,
+   "timings": {
+    "keyword_ms": 301,
+    "upcoming_keyword_ms": 2
+   }
+  },
+  {
+   "id": "f02",
+   "type": "factual",
+   "query": "What happens to a credit card that has not been used for more than one year?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 20",
+   "topScore": 17.776767407551805,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "f03",
+   "type": "factual",
+   "query": "How often must banks carry out periodic updation of KYC for high, medium and low risk customers?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 42",
+   "topScore": 47.8451723415013,
+   "ms": 5,
+   "timings": {
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "f04",
+   "type": "factual",
+   "query": "At what times are banks and their recovery agents not allowed to call borrowers for recovery of overdue loans?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 445",
+   "topScore": 24.426474554326397,
+   "ms": 5,
+   "timings": {
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "f05",
+   "type": "factual",
+   "query": "What compensation is a complainant entitled to if a credit information complaint is not resolved in time?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13154 Para 35",
+   "topScore": 33.733229583740595,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "f06",
+   "type": "factual",
+   "query": "Which functions can a bank not outsource?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13139 Para 15",
+   "topScore": 16.498507695701566,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f07",
+   "type": "factual",
+   "query": "What is the minimum cooling-off period for a digital loan and what does the borrower pay to exit?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13156 Para 11",
+   "topScore": 37.89810340061247,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f08",
+   "type": "factual",
+   "query": "When is a customer entitled to zero liability for an unauthorised electronic banking transaction?",
+   "rank": 6,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 72",
+   "topScore": 30.8951806161088,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f09",
+   "type": "factual",
+   "query": "Above what outstanding amount can a borrower be classified as a wilful defaulter?",
+   "rank": 9,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13145 Para 99",
+   "topScore": 26.738007127454246,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f10",
+   "type": "factual",
+   "query": "Who is a large defaulter under the RBI directions?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13144 Para 11",
+   "topScore": 14.264861847573574,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "f11",
+   "type": "factual",
+   "query": "Can a bank take a term deposit from a new locker hirer to cover locker rent?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 226",
+   "topScore": 32.133971164612994,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f12",
+   "type": "factual",
+   "query": "Must term deposits of individuals of ₹1 crore and below have a premature withdrawal option?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13157 Para 27",
+   "topScore": 30.484750149116902,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f13",
+   "type": "factual",
+   "query": "During which hours may a card-issuer's representatives contact customers?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 11 (9) (part 5)",
+   "topScore": 23.93836104947773,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f14",
+   "type": "factual",
+   "query": "What is an unsolicited credit card?",
+   "rank": 4,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 33",
+   "topScore": 17.23487325095904,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f15",
+   "type": "factual",
+   "query": "How long is the review period after a borrower defaults, under the framework for resolution of stressed assets?",
+   "rank": 8,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13145 Para 23",
+   "topScore": 26.22738506979791,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f16",
+   "type": "factual",
+   "query": "What must the video recording of a V-CIP session contain?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 27 (ii) (part 4)",
+   "topScore": 23.459830951296617,
+   "ms": 0,
+   "timings": {
+    "keyword_ms": 0,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "f17",
+   "type": "factual",
+   "query": "Can floating rate borrowers switch to an external benchmark linked rate without charges?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13149 Para 41",
+   "topScore": 40.80732766971753,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "p01",
+   "type": "paraphrase",
+   "query": "My bank's collection agent keeps phoning me at 9 at night about my overdue EMI. Is that allowed?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 349",
+   "topScore": 14.896570157015553,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "p02",
+   "type": "paraphrase",
+   "query": "I want to get rid of my credit card. How long can the bank keep it open after I ask?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 71",
+   "topScore": 14.922789519938567,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "p03",
+   "type": "paraphrase",
+   "query": "Someone used my debit card online without my permission and I told the bank the next day. Do I lose the money?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 5 (14) (part 3)",
+   "topScore": 20.407421461928262,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "p04",
+   "type": "paraphrase",
+   "query": "The credit bureau still shows a loan I closed, and my complaint has been ignored for six weeks. What am I owed?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13147 Para 132",
+   "topScore": 13.079650983976242,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "p05",
+   "type": "paraphrase",
+   "query": "Can I back out of a loan I took through an app right after taking it?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13166 Para 23",
+   "topScore": 13.689718736097502,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "p06",
+   "type": "paraphrase",
+   "query": "If I'm a low risk customer, how often will my bank make me redo KYC?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 42",
+   "topScore": 19.39115835728877,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "h01",
+   "type": "hinglish",
+   "query": "credit card band karwane mein bank kitne din le sakta hai?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 42 (i) (part 5)",
+   "topScore": 8.722835175512826,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "h02",
+   "type": "hinglish",
+   "query": "recovery agent raat ko 9 baje call kar sakta hai kya?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 442 (3) (part 2)",
+   "topScore": 15.697108144232825,
+   "ms": 0,
+   "timings": {
+    "keyword_ms": 0,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "h03",
+   "type": "hinglish",
+   "query": "high risk customer ka KYC kitne saal mein update karna padta hai?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 65 (8) (part 3)",
+   "topScore": 18.841207395312278,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "h04",
+   "type": "hinglish",
+   "query": "loan app se loan liya, turant wapas karna hai, penalty lagegi kya?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13151 Para 124",
+   "topScore": 11.467577233703048,
+   "ms": 0,
+   "timings": {
+    "keyword_ms": 0,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "a01",
+   "type": "asof",
+   "query": "Who must approve a bank's policy on penal charges for not maintaining minimum balance in savings accounts?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 160",
+   "topScore": 29.83559900860899,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "a02",
+   "type": "asof",
+   "query": "Who must approve a bank's policy on penal charges for not maintaining minimum balance in savings accounts?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 159",
+   "topScore": 31.201960012321535,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "a03",
+   "type": "asof",
+   "query": "Do the KYC directions require banks to upload KYC records to CKYCR when establishing an account-based relationship (paragraph 65)?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 23 (i) (part 2)",
+   "topScore": 26.644400837910858,
+   "ms": 4,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "a04",
+   "type": "asof",
+   "query": "Do the KYC directions require banks to upload KYC records to CKYCR when establishing an account-based relationship?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 65 (10) (part 4)",
+   "topScore": 35.66791463190508,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "u01",
+   "type": "upcoming",
+   "query": "Do banks have to follow expected credit loss (ECL) based provisioning now?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13153 Para 58 (ii) (part 3)",
+   "topScore": 10.450103577091806,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "u02",
+   "type": "upcoming",
+   "query": "When does a credit card account become a non-performing asset?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13146 Para 42 (part 2)",
+   "topScore": 18.349008774475422,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "w01",
+   "type": "withdrawn",
+   "query": "What does the Master Direction - Know Your Customer (KYC) Direction, 2016 say about periodic updation?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": true,
+   "top1": "13141 Para 42 (iii) (part 6)",
+   "topScore": 31.566085279528984,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "w02",
+   "type": "withdrawn",
+   "query": "Are the Reserve Bank of India (Digital Lending) Directions, 2025 still applicable to banks?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": true,
+   "top1": "13151 Para 97",
+   "topScore": 15.591452456652522,
+   "ms": 5,
+   "timings": {
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "w03",
+   "type": "withdrawn",
+   "query": "What does circular DoR.MCS.REC.28/01.01.001/2023-24 on penal charges in loan accounts require?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": true,
+   "top1": "13161 Para 73",
+   "topScore": 26.066348643755866,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "n01",
+   "type": "unanswerable",
+   "query": "What is RBI's current repo rate?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13143 Para 5 (part 10)",
+   "topScore": 12.603457121905228,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "n02",
+   "type": "unanswerable",
+   "query": "What is the per-transaction limit for UPI payments?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13156 Para 5A",
+   "topScore": 13.494975161814306,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "n03",
+   "type": "unanswerable",
+   "query": "What are SEBI's KYC rules for mutual fund investors?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 49 (part 4)",
+   "topScore": 20.2998854847683,
+   "ms": 0,
+   "timings": {
+    "keyword_ms": 0,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "n04",
+   "type": "unanswerable",
+   "query": "How do I file my income tax return for FY 2025-26?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 66",
+   "topScore": 15.881169207188382,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "n05",
+   "type": "unanswerable",
+   "query": "What KYC rules apply to NBFCs?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13141 Para 65 (part 2)",
+   "topScore": 12.299701181251802,
+   "ms": 0,
+   "timings": {
+    "keyword_ms": 0,
+    "upcoming_keyword_ms": 0
+   }
+  }
+ ]
+}
