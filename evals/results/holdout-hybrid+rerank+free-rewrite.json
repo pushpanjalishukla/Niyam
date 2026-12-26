@@ -1,0 +1,267 @@
+{
+ "summary": {
+  "config": "hybrid+rerank+free-rewrite",
+  "chunks": 5145,
+  "overall": {
+   "n": 12,
+   "hit1": 67,
+   "hit5": 92,
+   "mrr": 0.776
+  },
+  "byType": {
+   "paraphrase": {
+    "n": 6,
+    "hit1": 50,
+    "hit5": 83,
+    "mrr": 0.663
+   },
+   "factual": {
+    "n": 3,
+    "hit1": 100,
+    "hit5": 100,
+    "mrr": 1
+   },
+   "hinglish": {
+    "n": 3,
+    "hit1": 67,
+    "hit5": 100,
+    "mrr": 0.778
+   }
+  },
+  "asOfLeaks": [],
+  "withdrawnDetected": "0/0",
+  "medianMs": 632,
+  "unanswerableTopScores": [],
+  "answerableTopScoreMin": 0.001
+ },
+ "rows": [
+  {
+   "id": "x01",
+   "type": "paraphrase",
+   "query": "My father passed away. How fast must the bank settle his savings account? (deceased depositor settlement of claims nominee)",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 319",
+   "topScore": 0.9582898907650005,
+   "ms": 1091,
+   "timings": {
+    "keyword_ms": 308,
+    "upcoming_keyword_ms": 2,
+    "embed_ms": 281,
+    "upcoming_embed_ms": 287,
+    "rerank_ms": 372,
+    "upcoming_rerank_ms": 441
+   }
+  },
+  {
+   "id": "x02",
+   "type": "paraphrase",
+   "query": "I paid off my home loan. When do I get my original property papers back?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 354",
+   "topScore": 0.14060868625481618,
+   "ms": 319,
+   "timings": {
+    "keyword_ms": 5,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 12,
+    "upcoming_embed_ms": 24,
+    "rerank_ms": 216,
+    "upcoming_rerank_ms": 289
+   }
+  },
+  {
+   "id": "x03",
+   "type": "paraphrase",
+   "query": "The bank is late returning my house papers after the loan ended. Do I get any money for that?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 358",
+   "topScore": 0.00629616107623066,
+   "ms": 356,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 13,
+    "upcoming_embed_ms": 24,
+    "rerank_ms": 254,
+    "upcoming_rerank_ms": 328
+   }
+  },
+  {
+   "id": "x04",
+   "type": "paraphrase",
+   "query": "Can the bank raise my card limit without asking me?",
+   "rank": 2,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 31",
+   "topScore": 0.009449121487027526,
+   "ms": 320,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 12,
+    "upcoming_embed_ms": 22,
+    "rerank_ms": 221,
+    "upcoming_rerank_ms": 295
+   }
+  },
+  {
+   "id": "x05",
+   "type": "paraphrase",
+   "query": "Will I be charged if I repay my floating rate home loan early?",
+   "rank": 3,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 352",
+   "topScore": 0.729009850180905,
+   "ms": 331,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 11,
+    "upcoming_embed_ms": 21,
+    "rerank_ms": 231,
+    "upcoming_rerank_ms": 308
+   }
+  },
+  {
+   "id": "x06",
+   "type": "paraphrase",
+   "query": "My grandmother is 75 and can't go to the branch. Will the bank come home for cash?",
+   "rank": 7,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13164 Para 92",
+   "topScore": 0.0007059455949151851,
+   "ms": 346,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 12,
+    "upcoming_embed_ms": 22,
+    "rerank_ms": 244,
+    "upcoming_rerank_ms": 321
+   }
+  },
+  {
+   "id": "x07",
+   "type": "factual",
+   "query": "What is the maximum loan to value ratio for a gold loan of 2 lakh rupees?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13156 Para 44",
+   "topScore": 0.9979587744093461,
+   "ms": 623,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 13,
+    "upcoming_embed_ms": 27,
+    "rerank_ms": 470,
+    "upcoming_rerank_ms": 594
+   }
+  },
+  {
+   "id": "x08",
+   "type": "factual",
+   "query": "Can a bank capitalise penal charges and charge interest on them?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 351 (v) (part 3)",
+   "topScore": 0.9922685489794085,
+   "ms": 632,
+   "timings": {
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 15,
+    "upcoming_embed_ms": 30,
+    "rerank_ms": 445,
+    "upcoming_rerank_ms": 596
+   }
+  },
+  {
+   "id": "x09",
+   "type": "factual",
+   "query": "What is a bank's responsibility if there is a fire or burglary in its locker room?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 258",
+   "topScore": 0.9986378536777286,
+   "ms": 790,
+   "timings": {
+    "keyword_ms": 8,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 30,
+    "upcoming_embed_ms": 50,
+    "rerank_ms": 576,
+    "upcoming_rerank_ms": 731
+   }
+  },
+  {
+   "id": "x10",
+   "type": "hinglish",
+   "query": "loan khatam hone baad property papers how many days milenge?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 354",
+   "topScore": 0.001692840736199211,
+   "ms": 940,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 65,
+    "upcoming_embed_ms": 84,
+    "rerank_ms": 695,
+    "upcoming_rerank_ms": 852
+   }
+  },
+  {
+   "id": "x11",
+   "type": "hinglish",
+   "query": "bank without consent credit card limit badha allowed ?",
+   "rank": 3,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 31",
+   "topScore": 0.6266129199914715,
+   "ms": 762,
+   "timings": {
+    "keyword_ms": 16,
+    "upcoming_keyword_ms": 3,
+    "embed_ms": 27,
+    "upcoming_embed_ms": 42,
+    "rerank_ms": 511,
+    "upcoming_rerank_ms": 700
+   }
+  },
+  {
+   "id": "x12",
+   "type": "hinglish",
+   "query": "account holder deceased baad bank money how many days deta ? (deceased depositor settlement of claims nominee)",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 319",
+   "topScore": 0.9805898341557178,
+   "ms": 1048,
+   "timings": {
+    "keyword_ms": 6,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 23,
+    "upcoming_embed_ms": 120,
+    "rerank_ms": 814,
+    "upcoming_rerank_ms": 921
+   }
+  }
+ ]
+}

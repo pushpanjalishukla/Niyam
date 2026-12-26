@@ -1,0 +1,219 @@
+{
+ "summary": {
+  "config": "keyword",
+  "chunks": 5145,
+  "overall": {
+   "n": 12,
+   "hit1": 33,
+   "hit5": 58,
+   "mrr": 0.399
+  },
+  "byType": {
+   "paraphrase": {
+    "n": 6,
+    "hit1": 0,
+    "hit5": 33,
+    "mrr": 0.075
+   },
+   "factual": {
+    "n": 3,
+    "hit1": 100,
+    "hit5": 100,
+    "mrr": 1
+   },
+   "hinglish": {
+    "n": 3,
+    "hit1": 33,
+    "hit5": 67,
+    "mrr": 0.444
+   }
+  },
+  "asOfLeaks": [],
+  "withdrawnDetected": "0/0",
+  "medianMs": 2,
+  "unanswerableTopScores": [],
+  "answerableTopScoreMin": 7.263
+ },
+ "rows": [
+  {
+   "id": "x01",
+   "type": "paraphrase",
+   "query": "My father passed away. How fast must the bank settle his savings account?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 90",
+   "topScore": 14.1387693431025,
+   "ms": 355,
+   "timings": {
+    "keyword_ms": 308,
+    "upcoming_keyword_ms": 2
+   }
+  },
+  {
+   "id": "x02",
+   "type": "paraphrase",
+   "query": "I paid off my home loan. When do I get my original property papers back?",
+   "rank": 5,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13156 Para 219B (6) (part 2)",
+   "topScore": 17.867246334427733,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "x03",
+   "type": "paraphrase",
+   "query": "The bank is late returning my house papers after the loan ended. Do I get any money for that?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 23 (5) (part 4)",
+   "topScore": 12.488223549620947,
+   "ms": 4,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "x04",
+   "type": "paraphrase",
+   "query": "Can the bank raise my card limit without asking me?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 14",
+   "topScore": 14.562133842672385,
+   "ms": 4,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "x05",
+   "type": "paraphrase",
+   "query": "Will I be charged if I repay my floating rate home loan early?",
+   "rank": 4,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13149 Para 6",
+   "topScore": 18.05518946513392,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "x06",
+   "type": "paraphrase",
+   "query": "My grandmother is 75 and can't go to the branch. Will the bank come home for cash?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 84",
+   "topScore": 16.346888312752522,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1
+   }
+  },
+  {
+   "id": "x07",
+   "type": "factual",
+   "query": "What is the maximum loan to value ratio for a gold loan of 2 lakh rupees?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13156 Para 44",
+   "topScore": 28.247804933345193,
+   "ms": 1,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "x08",
+   "type": "factual",
+   "query": "Can a bank capitalise penal charges and charge interest on them?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 351 (i) (part 4)",
+   "topScore": 17.73008299021239,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "x09",
+   "type": "factual",
+   "query": "What is a bank's responsibility if there is a fire or burglary in its locker room?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13140 Para 258",
+   "topScore": 28.968389750774655,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "x10",
+   "type": "hinglish",
+   "query": "loan khatam hone ke baad property ke papers kitne din mein milenge?",
+   "rank": 3,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13156 Para 92 (4) (part 2)",
+   "topScore": 9.091873780875627,
+   "ms": 0,
+   "timings": {
+    "keyword_ms": 0,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "x11",
+   "type": "hinglish",
+   "query": "kya bank bina puche credit card ki limit badha sakta hai?",
+   "rank": 1,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13155 Para 34",
+   "topScore": 11.520403289887366,
+   "ms": 3,
+   "timings": {
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0
+   }
+  },
+  {
+   "id": "x12",
+   "type": "hinglish",
+   "query": "khata holder ki maut ke baad bank paisa kitne din mein deta hai?",
+   "rank": null,
+   "leaked": false,
+   "withdrawnFound": null,
+   "top1": "13144 Para 18",
+   "topScore": 7.263026075170244,
+   "ms": 2,
+   "timings": {
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0
+   }
+  }
+ ]
+}

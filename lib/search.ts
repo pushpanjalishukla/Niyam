@@ -4,12 +4,19 @@
  */
 import { BM25 } from "./bm25.ts";
 import { corpus, inForce, upcoming, type Chunk, type DocMeta } from "./corpus.ts";
-import { embedQuery, rerankTexts } from "./ai.ts";
+import { embedQuery, rerankTexts, RERANK_MODEL } from "./ai.ts";
+import { LOCAL_RERANK } from "./local.ts";
 
 export type Mode = "keyword" | "vector" | "hybrid";
 export type SearchOptions = { asOf: string; mode?: Mode; rerank?: boolean; topK?: number; candidates?: number };
 export type Hit = { chunk: Chunk; doc: DocMeta; score: number; ranks: { keyword?: number; vector?: number; rerank?: number }; rerankScore?: number };
 export type SearchResult = { hits: Hit[]; upcoming: Hit[]; timings: Record<string, number> };
+
+// The free reranker runs on the server's own CPU, so it reads fewer candidates and shorter text than a hosted one would.
+const LOCAL = RERANK_MODEL === LOCAL_RERANK;
+const POOL = Number(process.env.RERANK_POOL ?? (LOCAL ? 16 : 40));
+const POOL_UPCOMING = LOCAL ? 6 : 20;
+const RERANK_CHARS = Number(process.env.RERANK_CHARS ?? (LOCAL ? 900 : 4000));
 
 let bm25: BM25 | null = null;
 const searchText = (c: Chunk) => `${c.context}\n${c.text}`;
@@ -74,9 +81,9 @@ async function rank(query: string, allowed: (i: number) => boolean, opts: Requir
   }
   if (opts.rerank && hits.length) {
     const t2 = performance.now();
-    const pool = hits.slice(0, 40);
+    const pool = hits.slice(0, tag ? POOL_UPCOMING : POOL);
     try {
-      const ranked = await rerankTexts(query, pool.map((h) => `${h.chunk.context}\n${h.chunk.text}`.slice(0, 4000)), Math.min(opts.topK, pool.length));
+      const ranked = await rerankTexts(query, pool.map((h) => `${h.chunk.context}\n${h.chunk.text}`.slice(0, RERANK_CHARS)), Math.min(opts.topK, pool.length));
       hits = ranked.map((r, n) => ({ ...pool[r.index], rerankScore: r.score, ranks: { ...pool[r.index].ranks, rerank: n + 1 } }));
     } catch (err) {
       // degrade gracefully: keep the fused order if the reranker is unavailable

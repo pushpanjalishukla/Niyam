@@ -10,7 +10,7 @@ import { embedDocuments, EMBED_MODEL } from "../lib/ai.ts";
 import { sha } from "../lib/text.ts";
 import type { Chunk } from "./chunk.mts";
 
-const BATCH = 96;
+const BATCH = EMBED_MODEL.startsWith("voyage/") ? 96 : 16;
 const chunks: Chunk[] = JSON.parse(readFileSync("data/chunks.json", "utf8"));
 const textOf = (c: Chunk) => `${c.context}\n${c.text}`.slice(0, 12000);
 
@@ -25,7 +25,7 @@ const quantize = (v: number[]) => {
   return { s: max / 127, v: Buffer.from(Int8Array.from(unit.map((x) => Math.round((x / max) * 127))).buffer).toString("base64") };
 };
 
-const todo = chunks.filter((c) => !cache[sha(EMBED_MODEL + textOf(c))]);
+const todo = chunks.filter((c) => !cache[sha(EMBED_MODEL + textOf(c))]).sort((a, b) => textOf(a).length - textOf(b).length); // similar lengths together: less padding
 console.log(`${chunks.length} chunks, ${chunks.length - todo.length} cached, embedding ${todo.length} with ${EMBED_MODEL}`);
 let tokensApprox = 0;
 for (let i = 0; i < todo.length; i += BATCH) {

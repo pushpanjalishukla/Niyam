@@ -51,3 +51,6 @@ next-env.d.ts
 !/data/supersessions.json
 !/data/public-stats.json
 /data/vectors*.bin
+
+# free search models: fetched by scripts/get-models.sh
+/data/models/

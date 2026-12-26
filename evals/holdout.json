@@ -1,0 +1,18 @@
+{
+ "note": "Written before running the free pipeline on them, and never used to tune it. Do not add word-list entries to fix these.",
+ "today": "2026-12-26",
+ "questions": [
+  { "id": "x01", "type": "paraphrase", "q": "My father passed away. How fast must the bank settle his savings account?", "expect": [{ "doc": 13140, "para": "319" }] },
+  { "id": "x02", "type": "paraphrase", "q": "I paid off my home loan. When do I get my original property papers back?", "expect": [{ "doc": 13140, "para": "354" }] },
+  { "id": "x03", "type": "paraphrase", "q": "The bank is late returning my house papers after the loan ended. Do I get any money for that?", "expect": [{ "doc": 13140, "para": "358" }] },
+  { "id": "x04", "type": "paraphrase", "q": "Can the bank raise my card limit without asking me?", "expect": [{ "doc": 13155, "para": "34" }] },
+  { "id": "x05", "type": "paraphrase", "q": "Will I be charged if I repay my floating rate home loan early?", "expect": [{ "doc": 13140, "para": "353" }] },
+  { "id": "x06", "type": "paraphrase", "q": "My grandmother is 75 and can't go to the branch. Will the bank come home for cash?", "expect": [{ "doc": 13140, "para": "119" }] },
+  { "id": "x07", "type": "factual", "q": "What is the maximum loan to value ratio for a gold loan of 2 lakh rupees?", "expect": [{ "doc": 13156, "para": "44" }] },
+  { "id": "x08", "type": "factual", "q": "Can a bank capitalise penal charges and charge interest on them?", "expect": [{ "doc": 13140, "para": "351" }] },
+  { "id": "x09", "type": "factual", "q": "What is a bank's responsibility if there is a fire or burglary in its locker room?", "expect": [{ "doc": 13140, "para": "258" }] },
+  { "id": "x10", "type": "hinglish", "q": "loan khatam hone ke baad property ke papers kitne din mein milenge?", "expect": [{ "doc": 13140, "para": "354" }] },
+  { "id": "x11", "type": "hinglish", "q": "kya bank bina puche credit card ki limit badha sakta hai?", "expect": [{ "doc": 13155, "para": "34" }] },
+  { "id": "x12", "type": "hinglish", "q": "khata holder ki maut ke baad bank paisa kitne din mein deta hai?", "expect": [{ "doc": 13140, "para": "319" }] }
+ ]
+}

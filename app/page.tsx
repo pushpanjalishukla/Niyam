@@ -16,8 +16,8 @@ const STEPS = [
   ["Collect", "Downloads every Master Direction for commercial banks from rbi.org.in, with all previous versions, plus RBI's list of 10,000+ withdrawn circulars."],
   ["Chunk by structure", "Splits each direction at its numbered paragraphs and sub-clauses, keeps chapter and section, and records when each paragraph was inserted or amended."],
   ["Dedupe and date", `${stats.paragraphs.toLocaleString("en-IN")} paragraphs across ${stats.versions} versions collapse to ${stats.uniqueParagraphs.toLocaleString("en-IN")} unique ones, each with the dates it was in force.`],
-  ["Retrieve", "Rewrites the question, then combines keyword and vector search, keeps only what was in force on the chosen date, and reranks to the best few."],
-  ["Answer", "Writes the answer only from those paragraphs, cites each claim, and says “I don’t know” when nothing relevant comes back."],
+  ["Retrieve", "Turns everyday words and Hinglish into RBI’s terms, then combines keyword and vector search, keeps only what was in force on the chosen date, and reranks to the best few."],
+  ["Answer", "Quotes the sentence that best answers the question, word for word, with its source. When nothing relevant comes back it says “I don’t know”."],
 ];
 
 export default function Page() {
@@ -27,9 +27,8 @@ export default function Page() {
         <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent">RBI Master Directions · Commercial Banks</p>
         <h1 className="mt-3 font-serif text-[2.6rem] leading-[1.05] sm:text-5xl">Ask the RBI rulebook.</h1>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
-          In November 2025 RBI withdrew 9,445 circulars and replaced them with consolidated Master Directions. Niyam is built to
-          answer only from the {stats.directions} directions for commercial banks, cite the exact paragraph for every claim, and know which version was in
-          force on any date.
+          In November 2025 RBI withdrew 9,445 circulars and replaced them with consolidated Master Directions. Niyam answers
+          from the {stats.directions} directions for commercial banks by quoting the exact paragraph, and knows which version was in force on any date.
         </p>
       </header>
 

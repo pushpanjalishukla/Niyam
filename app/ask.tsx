@@ -139,7 +139,7 @@ export default function Ask({ today, chunks, directions }: { today: string; chun
 }
 
 function Progress({ step, chunks }: { step: number; chunks: number }) {
-  const steps = ["Understanding the question", `Searching ${chunks.toLocaleString("en-IN")} paragraphs`, "Writing a cited answer"];
+  const steps = ["Understanding the question", `Searching ${chunks.toLocaleString("en-IN")} paragraphs`, "Finding the exact sentence"];
   return (
     <ol className="mt-6 space-y-1.5 text-[15px]" aria-live="polite">
       {steps.map((t, i) => (
@@ -190,6 +190,11 @@ function Result({ s, directions }: { s: State; directions: number }) {
       ) : (
         <article className="rounded-2xl border border-line bg-card p-5 text-[16.5px] leading-[1.7]">
           <Answer segments={s.segments} onCite={jump} />
+          {s.status === "done" && s.model?.startsWith("none") && (
+            <p className="mt-3 border-t border-line pt-3 text-[13px] leading-relaxed text-muted">
+              Quoted word for word from RBI’s rules, not written by AI. Read the full paragraph below before relying on it.
+            </p>
+          )}
           {s.status === "answering" && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-accent align-middle" />}
         </article>
       )}

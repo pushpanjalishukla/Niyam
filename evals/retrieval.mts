@@ -11,12 +11,13 @@ import { findWithdrawn } from "../lib/withdrawn.ts";
 
 type Ref = { doc: number; para?: string };
 type Q = { id: string; type: string; q: string; asOf?: string; expect: Ref[]; mustNot?: Ref[]; withdrawn?: string };
-const { today, questions } = JSON.parse(readFileSync("evals/questions.json", "utf8")) as { today: string; questions: Q[] };
+const { today, questions } = JSON.parse(readFileSync(`evals/${process.env.SET ?? "questions"}.json`, "utf8")) as { today: string; questions: Q[] };
 
 const config = process.argv[2] ?? "keyword";
 const mode = config.split("+")[0] as Mode;
 const rerank = config.includes("rerank");
-const rewrite = process.env.REWRITE === "1" ? (await import("../lib/rewrite.ts")).rewriteQuery : null;
+const free = process.env.REWRITE === "free" ? (await import("../lib/rewrite-free.ts")).rewriteFree : null;
+const rewrite = free ?? (process.env.REWRITE === "1" ? (await import("../lib/rewrite.ts")).rewriteQuery : null);
 const K = 10;
 const matches = (r: Ref, doc: number, para: string | null) => r.doc === doc && (!r.para || r.para === para);
 
@@ -50,7 +51,7 @@ const summarize = (rs: any[]) => ({
 const byType: Record<string, any> = {};
 for (const t of [...new Set(answerable.map((r) => r.type))]) byType[t] = summarize(answerable.filter((r) => r.type === t));
 const summary = {
-  config: config + (rewrite ? "+rewrite" : ""),
+  config: config + (free ? "+free-rewrite" : rewrite ? "+rewrite" : ""),
   chunks: corpus().chunks.length,
   overall: summarize(answerable),
   byType,
@@ -60,6 +61,6 @@ const summary = {
   unanswerableTopScores: rows.filter((r) => r.type === "unanswerable").map((r) => +r.topScore.toFixed(3)),
   answerableTopScoreMin: +Math.min(...answerable.map((r) => r.topScore)).toFixed(3),
 };
-writeFileSync(`evals/results/retrieval-${summary.config}.json`, JSON.stringify({ summary, rows }, null, 1));
+writeFileSync(`evals/results/${process.env.SET ?? "retrieval"}-${summary.config}.json`, JSON.stringify({ summary, rows }, null, 1));
 console.log(JSON.stringify(summary, null, 1));
 console.log("\nmisses:", answerable.filter((r) => !r.rank || r.rank > 5).map((r) => `${r.id}(${r.rank ?? "-"}: got ${r.top1})`).join("  "));

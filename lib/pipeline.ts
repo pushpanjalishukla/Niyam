@@ -1,9 +1,14 @@
 /** The whole question -> answer pipeline, as a stream of events the UI renders as they arrive. */
 import { search, type Hit } from "./search.ts";
 import { rewriteQuery } from "./rewrite.ts";
+import { rewriteFree } from "./rewrite-free.ts";
 import { findWithdrawn } from "./withdrawn.ts";
 import { streamAnswer } from "./answer.ts";
+import { quoteAnswer } from "./answer-free.ts";
 import { corpus } from "./corpus.ts";
+
+/** No Claude key: use the free path (word lists for the question, quoted rules for the answer). */
+export const FREE = !process.env.ANTHROPIC_API_KEY;
 
 /** Below this reranker score the best paragraph is not about the question: say "I don't know" instead of answering. Calibrated on evals/questions.json. */
 export const MIN_RERANK_SCORE = Number(process.env.MIN_RERANK_SCORE ?? 0.35);
@@ -46,7 +51,7 @@ export async function* ask(question: string, requestedAsOf?: string): AsyncGener
   const t0 = performance.now();
   const timings: Record<string, number> = {};
 
-  const rw = await rewriteQuery(question, today).catch((err) => {
+  const rw = FREE ? rewriteFree(question) : await rewriteQuery(question, today).catch((err) => {
     console.warn(JSON.stringify({ event: "rewrite_unavailable", error: String(err).slice(0, 200) }));
     return { search: question, inScope: true, asOf: null, language: "english" as const };
   });
@@ -59,9 +64,11 @@ export async function* ask(question: string, requestedAsOf?: string): AsyncGener
   Object.assign(timings, st, { search_ms: Math.round(performance.now() - t1) });
 
   const reranked = hits[0]?.rerankScore !== undefined;
-  const top = hits[0]?.rerankScore ?? (hits.length ? MIN_RERANK_SCORE : 0); // no reranker: cannot judge confidence, let the model decide
+  // the only clear match may be a rule that has not started yet: answer from it, labelled as such
+  const onlyUpcoming = FREE && reranked && (hits[0].rerankScore ?? 0) < MIN_RERANK_SCORE && (upcoming[0]?.rerankScore ?? 0) >= MIN_RERANK_SCORE;
+  const top = onlyUpcoming ? upcoming[0].rerankScore! : hits[0]?.rerankScore ?? (hits.length ? MIN_RERANK_SCORE : 0); // no reranker: cannot judge confidence, let the model decide
   // keep only paragraphs that clear the bar; "upcoming" ones only when clearly relevant
-  const good = reranked ? hits.filter((h, i) => i === 0 || (h.rerankScore ?? 0) >= MIN_RERANK_SCORE * 0.8).slice(0, 5) : hits.slice(0, 5);
+  const good = onlyUpcoming ? [] : reranked ? hits.filter((h, i) => i === 0 || (h.rerankScore ?? 0) >= MIN_RERANK_SCORE * 0.8).slice(0, 5) : hits.slice(0, 5);
   const soon = reranked ? upcoming.filter((h) => (h.rerankScore ?? 0) >= Math.max(MIN_RERANK_SCORE, top * 0.9)).slice(0, 2) : [];
   const sources = [...good.map((h, i) => view(h, i + 1, asOf, false)), ...soon.map((h, i) => view(h, good.length + i + 1, asOf, true))];
   yield emit({ type: "meta", asOf, today, rewritten: rw.search, language: rw.language, inScope: rw.inScope, withdrawn, sources, timings: { ...timings } });
@@ -78,7 +85,7 @@ export async function* ask(question: string, requestedAsOf?: string): AsyncGener
 
   const t2 = performance.now();
   let first = 0, model = "";
-  for await (const e of streamAnswer(question, good, soon, withdrawn, asOf, today)) {
+  for await (const e of FREE ? quoteAnswer(rw.search, good, soon) : streamAnswer(question, good, soon, withdrawn, asOf, today)) {
     if (!first && e.type === "text") first = Math.round(performance.now() - t2);
     if (e.type === "text") yield emit(e);
     else if (e.type === "citation") yield emit({ type: "cite", n: e.source + 1, cited: e.cited });
