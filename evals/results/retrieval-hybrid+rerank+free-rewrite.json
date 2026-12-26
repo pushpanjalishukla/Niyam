@@ -4,22 +4,22 @@
   "chunks": 5145,
   "overall": {
    "n": 35,
-   "hit1": 77,
-   "hit5": 89,
-   "mrr": 0.814
+   "hit1": 74,
+   "hit5": 86,
+   "mrr": 0.791
   },
   "byType": {
    "factual": {
     "n": 17,
     "hit1": 76,
-    "hit5": 94,
-    "mrr": 0.833
+    "hit5": 88,
+    "mrr": 0.814
    },
    "paraphrase": {
     "n": 6,
     "hit1": 67,
     "hit5": 67,
-    "mrr": 0.667
+    "mrr": 0.685
    },
    "hinglish": {
     "n": 4,
@@ -35,28 +35,28 @@
    },
    "upcoming": {
     "n": 2,
-    "hit1": 50,
+    "hit1": 0,
     "hit5": 50,
-    "mrr": 0.5
+    "mrr": 0.25
    },
    "withdrawn": {
     "n": 3,
     "hit1": 67,
     "hit5": 100,
-    "mrr": 0.778
+    "mrr": 0.75
    }
   },
   "asOfLeaks": [],
   "withdrawnDetected": "3/3",
-  "medianMs": 1109,
+  "medianMs": 602,
   "unanswerableTopScores": [
-   0.008,
-   0.043,
-   0.991,
-   0.162,
-   0.993
+   0.006,
+   0.032,
+   0.992,
+   0.278,
+   0.994
   ],
-  "answerableTopScoreMin": 0.037
+  "answerableTopScoreMin": 0.04
  },
  "rows": [
   {
@@ -66,16 +66,16 @@
    "rank": 1,
    "leaked": false,
    "withdrawnFound": null,
-   "top1": "13155 Para 19",
-   "topScore": 0.9997891424835167,
-   "ms": 1218,
+   "top1": "13155 Para 19 (part 2)",
+   "topScore": 0.999767237505252,
+   "ms": 1201,
    "timings": {
-    "keyword_ms": 284,
+    "keyword_ms": 279,
     "upcoming_keyword_ms": 2,
-    "embed_ms": 200,
-    "upcoming_embed_ms": 207,
-    "upcoming_rerank_ms": 592,
-    "rerank_ms": 691
+    "embed_ms": 318,
+    "upcoming_embed_ms": 325,
+    "rerank_ms": 411,
+    "upcoming_rerank_ms": 550
    }
   },
   {
@@ -86,15 +86,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13155 Para 20",
-   "topScore": 0.9994387481189362,
-   "ms": 793,
+   "topScore": 0.9994540035779585,
+   "ms": 668,
    "timings": {
-    "keyword_ms": 4,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 22,
-    "upcoming_embed_ms": 39,
-    "upcoming_rerank_ms": 627,
-    "rerank_ms": 767
+    "keyword_ms": 5,
+    "upcoming_keyword_ms": 2,
+    "embed_ms": 35,
+    "upcoming_embed_ms": 57,
+    "rerank_ms": 489,
+    "upcoming_rerank_ms": 604
    }
   },
   {
@@ -105,15 +105,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 42",
-   "topScore": 0.999888982739387,
-   "ms": 1142,
+   "topScore": 0.9999309880905122,
+   "ms": 639,
    "timings": {
-    "keyword_ms": 7,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 29,
-    "upcoming_embed_ms": 53,
-    "upcoming_rerank_ms": 964,
-    "rerank_ms": 1106
+    "keyword_ms": 6,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 20,
+    "upcoming_embed_ms": 38,
+    "rerank_ms": 474,
+    "upcoming_rerank_ms": 593
    }
   },
   {
@@ -124,15 +124,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13140 Para 445",
-   "topScore": 0.997824285507586,
-   "ms": 1009,
+   "topScore": 0.9981065120003567,
+   "ms": 496,
    "timings": {
-    "keyword_ms": 8,
+    "keyword_ms": 4,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 25,
-    "upcoming_embed_ms": 48,
-    "upcoming_rerank_ms": 863,
-    "rerank_ms": 976
+    "embed_ms": 19,
+    "upcoming_embed_ms": 36,
+    "rerank_ms": 347,
+    "upcoming_rerank_ms": 455
    }
   },
   {
@@ -143,15 +143,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13154 Para 35",
-   "topScore": 0.9992665040436381,
-   "ms": 1372,
+   "topScore": 0.9993455756904817,
+   "ms": 870,
    "timings": {
-    "keyword_ms": 7,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 31,
-    "upcoming_embed_ms": 67,
-    "upcoming_rerank_ms": 1126,
-    "rerank_ms": 1333
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 16,
+    "upcoming_embed_ms": 36,
+    "rerank_ms": 664,
+    "upcoming_rerank_ms": 830
    }
   },
   {
@@ -162,15 +162,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13139 Para 15",
-   "topScore": 0.9999039944008733,
-   "ms": 1060,
+   "topScore": 0.9999066919161725,
+   "ms": 550,
    "timings": {
-    "keyword_ms": 3,
+    "keyword_ms": 4,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 13,
-    "upcoming_embed_ms": 33,
-    "upcoming_rerank_ms": 881,
-    "rerank_ms": 1043
+    "embed_ms": 36,
+    "upcoming_embed_ms": 64,
+    "rerank_ms": 368,
+    "upcoming_rerank_ms": 481
    }
   },
   {
@@ -181,15 +181,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13156 Para 11",
-   "topScore": 0.9971178215841344,
-   "ms": 1111,
+   "topScore": 0.9973879810701406,
+   "ms": 509,
    "timings": {
     "keyword_ms": 5,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 28,
-    "upcoming_embed_ms": 57,
-    "upcoming_rerank_ms": 904,
-    "rerank_ms": 1077
+    "embed_ms": 30,
+    "upcoming_embed_ms": 48,
+    "rerank_ms": 361,
+    "upcoming_rerank_ms": 455
    }
   },
   {
@@ -200,15 +200,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13140 Para 72",
-   "topScore": 0.999594550485246,
-   "ms": 1163,
+   "topScore": 0.999574456520369,
+   "ms": 630,
    "timings": {
-    "keyword_ms": 8,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 22,
-    "upcoming_embed_ms": 40,
-    "upcoming_rerank_ms": 925,
-    "rerank_ms": 1134
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 16,
+    "upcoming_embed_ms": 33,
+    "rerank_ms": 464,
+    "upcoming_rerank_ms": 595
    }
   },
   {
@@ -219,15 +219,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13144 Para 6",
-   "topScore": 0.9991151732316701,
-   "ms": 853,
+   "topScore": 0.9991452285654052,
+   "ms": 518,
    "timings": {
-    "keyword_ms": 4,
+    "keyword_ms": 3,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 24,
-    "upcoming_embed_ms": 45,
-    "upcoming_rerank_ms": 682,
-    "rerank_ms": 824
+    "embed_ms": 23,
+    "upcoming_embed_ms": 42,
+    "rerank_ms": 380,
+    "upcoming_rerank_ms": 473
    }
   },
   {
@@ -238,15 +238,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13144 Para 3 (xi) (part 4)",
-   "topScore": 0.9788067179134504,
-   "ms": 1109,
+   "topScore": 0.9859507396594226,
+   "ms": 659,
    "timings": {
     "keyword_ms": 4,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 15,
-    "upcoming_embed_ms": 31,
-    "upcoming_rerank_ms": 936,
-    "rerank_ms": 1089
+    "embed_ms": 13,
+    "upcoming_embed_ms": 27,
+    "rerank_ms": 433,
+    "upcoming_rerank_ms": 626
    }
   },
   {
@@ -257,34 +257,34 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13140 Para 226",
-   "topScore": 0.9996649601619768,
-   "ms": 993,
+   "topScore": 0.9996939049048119,
+   "ms": 661,
    "timings": {
-    "keyword_ms": 4,
+    "keyword_ms": 3,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 20,
-    "upcoming_embed_ms": 37,
-    "upcoming_rerank_ms": 788,
-    "rerank_ms": 968
+    "embed_ms": 15,
+    "upcoming_embed_ms": 31,
+    "rerank_ms": 407,
+    "upcoming_rerank_ms": 626
    }
   },
   {
    "id": "f12",
    "type": "factual",
    "query": "Must term deposits of individuals of ₹1 crore and below have a premature withdrawal option?",
-   "rank": 3,
+   "rank": null,
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13157 Para 22",
-   "topScore": 0.9409214916792599,
-   "ms": 1024,
+   "topScore": 0.9379553586142453,
+   "ms": 630,
    "timings": {
-    "keyword_ms": 4,
+    "keyword_ms": 3,
     "upcoming_keyword_ms": 1,
     "embed_ms": 25,
-    "upcoming_embed_ms": 45,
-    "upcoming_rerank_ms": 799,
-    "rerank_ms": 995
+    "upcoming_embed_ms": 41,
+    "rerank_ms": 426,
+    "upcoming_rerank_ms": 585
    }
   },
   {
@@ -295,15 +295,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13155 Para 11 (9) (part 5)",
-   "topScore": 0.9968079539061774,
-   "ms": 881,
+   "topScore": 0.996561424013729,
+   "ms": 614,
    "timings": {
-    "keyword_ms": 3,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 37,
-    "upcoming_embed_ms": 67,
-    "upcoming_rerank_ms": 702,
-    "rerank_ms": 841
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 15,
+    "upcoming_embed_ms": 31,
+    "rerank_ms": 433,
+    "upcoming_rerank_ms": 580
    }
   },
   {
@@ -314,15 +314,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13155 Para 5 (21) (part 4)",
-   "topScore": 0.9986608751542565,
-   "ms": 1031,
+   "topScore": 0.9994985471381046,
+   "ms": 574,
    "timings": {
-    "keyword_ms": 2,
-    "upcoming_keyword_ms": 0,
-    "embed_ms": 14,
-    "upcoming_embed_ms": 36,
-    "upcoming_rerank_ms": 918,
-    "rerank_ms": 1015
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 19,
+    "upcoming_embed_ms": 37,
+    "rerank_ms": 423,
+    "upcoming_rerank_ms": 532
    }
   },
   {
@@ -333,15 +333,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13145 Para 41",
-   "topScore": 0.9995514533516292,
-   "ms": 922,
+   "topScore": 0.999481474655232,
+   "ms": 591,
    "timings": {
-    "keyword_ms": 6,
+    "keyword_ms": 3,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 33,
-    "upcoming_embed_ms": 51,
-    "upcoming_rerank_ms": 688,
-    "rerank_ms": 882
+    "embed_ms": 19,
+    "upcoming_embed_ms": 35,
+    "rerank_ms": 425,
+    "upcoming_rerank_ms": 552
    }
   },
   {
@@ -352,15 +352,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 27 (iv) (part 2)",
-   "topScore": 0.9924366980790302,
-   "ms": 1139,
+   "topScore": 0.995494653579729,
+   "ms": 502,
    "timings": {
-    "keyword_ms": 2,
+    "keyword_ms": 1,
     "upcoming_keyword_ms": 0,
-    "embed_ms": 37,
-    "upcoming_embed_ms": 62,
-    "upcoming_rerank_ms": 917,
-    "rerank_ms": 1099
+    "embed_ms": 21,
+    "upcoming_embed_ms": 41,
+    "rerank_ms": 368,
+    "upcoming_rerank_ms": 460
    }
   },
   {
@@ -371,15 +371,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13149 Para 41",
-   "topScore": 0.9997176492662804,
-   "ms": 950,
+   "topScore": 0.9996761528361612,
+   "ms": 539,
    "timings": {
-    "keyword_ms": 4,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 23,
-    "upcoming_embed_ms": 43,
-    "upcoming_rerank_ms": 808,
-    "rerank_ms": 922
+    "keyword_ms": 1,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 15,
+    "upcoming_embed_ms": 31,
+    "rerank_ms": 393,
+    "upcoming_rerank_ms": 506
    }
   },
   {
@@ -390,15 +390,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13140 Para 445",
-   "topScore": 0.7821468213196432,
-   "ms": 811,
+   "topScore": 0.7736838485683117,
+   "ms": 532,
    "timings": {
-    "keyword_ms": 7,
+    "keyword_ms": 8,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 32,
-    "upcoming_embed_ms": 57,
-    "upcoming_rerank_ms": 700,
-    "rerank_ms": 771
+    "embed_ms": 39,
+    "upcoming_embed_ms": 64,
+    "rerank_ms": 365,
+    "upcoming_rerank_ms": 459
    }
   },
   {
@@ -409,15 +409,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13155 Para 19",
-   "topScore": 0.983939264874323,
-   "ms": 1105,
+   "topScore": 0.9783470665883094,
+   "ms": 659,
    "timings": {
-    "keyword_ms": 6,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 23,
-    "upcoming_embed_ms": 43,
-    "upcoming_rerank_ms": 961,
-    "rerank_ms": 1076
+    "keyword_ms": 5,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 19,
+    "upcoming_embed_ms": 38,
+    "rerank_ms": 441,
+    "upcoming_rerank_ms": 616
    }
   },
   {
@@ -428,34 +428,34 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13155 Para 69",
-   "topScore": 0.12318990991329523,
-   "ms": 1126,
+   "topScore": 0.13398511481102268,
+   "ms": 558,
    "timings": {
-    "keyword_ms": 8,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 40,
-    "upcoming_embed_ms": 76,
-    "upcoming_rerank_ms": 911,
-    "rerank_ms": 1078
+    "keyword_ms": 11,
+    "upcoming_keyword_ms": 2,
+    "embed_ms": 28,
+    "upcoming_embed_ms": 62,
+    "rerank_ms": 404,
+    "upcoming_rerank_ms": 484
    }
   },
   {
    "id": "p04",
    "type": "paraphrase",
    "query": "The credit bureau still shows a loan I closed, and my complaint has been ignored for six weeks. What am I owed? (credit information company credit information, grievance redress)",
-   "rank": null,
+   "rank": 9,
    "leaked": false,
    "withdrawnFound": null,
-   "top1": "13154 (i) Complaints registered with CIC by the complainant",
-   "topScore": 0.03742293325495315,
-   "ms": 1337,
+   "top1": "13154 Case 7 (part 2)",
+   "topScore": 0.03982839843888944,
+   "ms": 784,
    "timings": {
-    "keyword_ms": 3,
+    "keyword_ms": 2,
     "upcoming_keyword_ms": 1,
     "embed_ms": 20,
-    "upcoming_embed_ms": 45,
-    "upcoming_rerank_ms": 1157,
-    "rerank_ms": 1314
+    "upcoming_embed_ms": 44,
+    "rerank_ms": 565,
+    "upcoming_rerank_ms": 737
    }
   },
   {
@@ -466,15 +466,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13156 Para 11",
-   "topScore": 0.8625129179095229,
-   "ms": 932,
+   "topScore": 0.9017871774256015,
+   "ms": 524,
    "timings": {
-    "keyword_ms": 6,
+    "keyword_ms": 7,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 31,
-    "upcoming_embed_ms": 52,
-    "upcoming_rerank_ms": 747,
-    "rerank_ms": 895
+    "embed_ms": 25,
+    "upcoming_embed_ms": 48,
+    "rerank_ms": 374,
+    "upcoming_rerank_ms": 468
    }
   },
   {
@@ -485,15 +485,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 42",
-   "topScore": 0.9874246642510754,
-   "ms": 1184,
+   "topScore": 0.9910754206443888,
+   "ms": 648,
    "timings": {
     "keyword_ms": 4,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 20,
-    "upcoming_embed_ms": 40,
-    "upcoming_rerank_ms": 958,
-    "rerank_ms": 1160
+    "embed_ms": 17,
+    "upcoming_embed_ms": 33,
+    "rerank_ms": 465,
+    "upcoming_rerank_ms": 610
    }
   },
   {
@@ -504,15 +504,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13155 Para 19",
-   "topScore": 0.998647014614071,
-   "ms": 1064,
+   "topScore": 0.9983980963883448,
+   "ms": 459,
    "timings": {
-    "keyword_ms": 6,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 26,
-    "upcoming_embed_ms": 51,
-    "upcoming_rerank_ms": 897,
-    "rerank_ms": 1032
+    "keyword_ms": 8,
+    "upcoming_keyword_ms": 2,
+    "embed_ms": 22,
+    "upcoming_embed_ms": 37,
+    "rerank_ms": 318,
+    "upcoming_rerank_ms": 412
    }
   },
   {
@@ -523,15 +523,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13140 Para 445",
-   "topScore": 0.9873564501848,
-   "ms": 1007,
+   "topScore": 0.9884134939331685,
+   "ms": 610,
    "timings": {
     "keyword_ms": 1,
     "upcoming_keyword_ms": 0,
-    "embed_ms": 26,
-    "upcoming_embed_ms": 45,
-    "upcoming_rerank_ms": 820,
-    "rerank_ms": 981
+    "embed_ms": 15,
+    "upcoming_embed_ms": 30,
+    "rerank_ms": 461,
+    "upcoming_rerank_ms": 579
    }
   },
   {
@@ -542,15 +542,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 42",
-   "topScore": 0.9996527306824853,
-   "ms": 962,
+   "topScore": 0.9996840631844702,
+   "ms": 628,
    "timings": {
-    "keyword_ms": 5,
+    "keyword_ms": 2,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 34,
-    "upcoming_embed_ms": 111,
-    "upcoming_rerank_ms": 731,
-    "rerank_ms": 923
+    "embed_ms": 15,
+    "upcoming_embed_ms": 31,
+    "rerank_ms": 448,
+    "upcoming_rerank_ms": 594
    }
   },
   {
@@ -561,15 +561,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13156 Para 11",
-   "topScore": 0.992263418578889,
-   "ms": 1281,
+   "topScore": 0.9928160168921936,
+   "ms": 603,
    "timings": {
-    "keyword_ms": 11,
+    "keyword_ms": 4,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 38,
-    "upcoming_embed_ms": 60,
-    "upcoming_rerank_ms": 1056,
-    "rerank_ms": 1232
+    "embed_ms": 29,
+    "upcoming_embed_ms": 61,
+    "rerank_ms": 445,
+    "upcoming_rerank_ms": 532
    }
   },
   {
@@ -580,15 +580,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13140 Para 160",
-   "topScore": 0.9985031578305258,
-   "ms": 1142,
+   "topScore": 0.9986552574922745,
+   "ms": 631,
    "timings": {
-    "keyword_ms": 7,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 22,
-    "upcoming_embed_ms": 48,
-    "upcoming_rerank_ms": 933,
-    "rerank_ms": 1113
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 17,
+    "upcoming_embed_ms": 33,
+    "rerank_ms": 497,
+    "upcoming_rerank_ms": 594
    }
   },
   {
@@ -598,16 +598,16 @@
    "rank": 1,
    "leaked": false,
    "withdrawnFound": null,
-   "top1": "13140 Para 160",
-   "topScore": 0.9982377134760656,
-   "ms": 1161,
+   "top1": "13140 Para 160 (6) (part 2)",
+   "topScore": 0.9981266786975322,
+   "ms": 561,
    "timings": {
-    "keyword_ms": 12,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 9,
-    "upcoming_embed_ms": 9,
-    "upcoming_rerank_ms": 958,
-    "rerank_ms": 1139
+    "keyword_ms": 4,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 8,
+    "upcoming_embed_ms": 8,
+    "rerank_ms": 404,
+    "upcoming_rerank_ms": 547
    }
   },
   {
@@ -617,16 +617,16 @@
    "rank": null,
    "leaked": false,
    "withdrawnFound": null,
-   "top1": "13141 Para 23",
-   "topScore": 0.9849489187168174,
-   "ms": 1300,
+   "top1": "13141 Para 42 (6) (part 7)",
+   "topScore": 0.9707938768050877,
+   "ms": 539,
    "timings": {
-    "keyword_ms": 9,
+    "keyword_ms": 11,
     "upcoming_keyword_ms": 2,
-    "embed_ms": 41,
-    "upcoming_embed_ms": 71,
-    "upcoming_rerank_ms": 1025,
-    "rerank_ms": 1250
+    "embed_ms": 27,
+    "upcoming_embed_ms": 48,
+    "rerank_ms": 401,
+    "upcoming_rerank_ms": 478
    }
   },
   {
@@ -637,15 +637,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 65 (10) (part 4)",
-   "topScore": 0.999672944945937,
-   "ms": 1307,
+   "topScore": 0.9996365589407391,
+   "ms": 687,
    "timings": {
-    "keyword_ms": 14,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 28,
-    "upcoming_embed_ms": 54,
-    "upcoming_rerank_ms": 1015,
-    "rerank_ms": 1264
+    "keyword_ms": 5,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 19,
+    "upcoming_embed_ms": 39,
+    "rerank_ms": 487,
+    "upcoming_rerank_ms": 642
    }
   },
   {
@@ -656,34 +656,34 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13150 Para 34",
-   "topScore": 0.1553637954996136,
-   "ms": 885,
+   "topScore": 0.10809715841721548,
+   "ms": 455,
    "timings": {
-    "keyword_ms": 4,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 31,
-    "upcoming_embed_ms": 54,
-    "upcoming_rerank_ms": 727,
-    "rerank_ms": 849
+    "keyword_ms": 5,
+    "upcoming_keyword_ms": 2,
+    "embed_ms": 23,
+    "upcoming_embed_ms": 41,
+    "rerank_ms": 360,
+    "upcoming_rerank_ms": 407
    }
   },
   {
    "id": "u02",
    "type": "upcoming",
    "query": "When does a credit card account become a non-performing asset?",
-   "rank": 1,
+   "rank": 2,
    "leaked": false,
    "withdrawnFound": null,
-   "top1": "13146 Para 42 (part 2)",
-   "topScore": 0.9636866888452872,
-   "ms": 1227,
+   "top1": "13145 Para 58",
+   "topScore": 0.9611168956567798,
+   "ms": 602,
    "timings": {
-    "keyword_ms": 4,
+    "keyword_ms": 3,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 17,
-    "upcoming_embed_ms": 32,
-    "upcoming_rerank_ms": 960,
-    "rerank_ms": 1206
+    "embed_ms": 14,
+    "upcoming_embed_ms": 27,
+    "rerank_ms": 407,
+    "upcoming_rerank_ms": 571
    }
   },
   {
@@ -694,34 +694,34 @@
    "leaked": false,
    "withdrawnFound": true,
    "top1": "13141 Para 42 (iii) (part 6)",
-   "topScore": 0.9917486979929439,
-   "ms": 1587,
+   "topScore": 0.9910916142729794,
+   "ms": 504,
    "timings": {
-    "keyword_ms": 7,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 32,
-    "upcoming_embed_ms": 61,
-    "upcoming_rerank_ms": 1184,
-    "rerank_ms": 1548
+    "keyword_ms": 17,
+    "upcoming_keyword_ms": 2,
+    "embed_ms": 27,
+    "upcoming_embed_ms": 46,
+    "rerank_ms": 354,
+    "upcoming_rerank_ms": 440
    }
   },
   {
    "id": "w02",
    "type": "withdrawn",
    "query": "Are the Reserve Bank of India (Digital Lending) Directions, 2025 still applicable to banks?",
-   "rank": 3,
+   "rank": 4,
    "leaked": false,
    "withdrawnFound": true,
    "top1": "13151 Para 97",
-   "topScore": 0.9997945653563317,
-   "ms": 997,
+   "topScore": 0.9998044422460209,
+   "ms": 414,
    "timings": {
-    "keyword_ms": 17,
-    "upcoming_keyword_ms": 2,
-    "embed_ms": 34,
-    "upcoming_embed_ms": 49,
-    "upcoming_rerank_ms": 857,
-    "rerank_ms": 946
+    "keyword_ms": 5,
+    "upcoming_keyword_ms": 1,
+    "embed_ms": 15,
+    "upcoming_embed_ms": 26,
+    "rerank_ms": 349,
+    "upcoming_rerank_ms": 382
    }
   },
   {
@@ -731,16 +731,16 @@
    "rank": 1,
    "leaked": false,
    "withdrawnFound": true,
-   "top1": "13140 Para 351 (v) (part 3)",
-   "topScore": 0.769480910111048,
-   "ms": 1183,
+   "top1": "13140 Para 351 (i) (part 2)",
+   "topScore": 0.8246307299188962,
+   "ms": 729,
    "timings": {
-    "keyword_ms": 5,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 28,
-    "upcoming_embed_ms": 85,
-    "upcoming_rerank_ms": 951,
-    "rerank_ms": 1147
+    "keyword_ms": 2,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 19,
+    "upcoming_embed_ms": 38,
+    "rerank_ms": 453,
+    "upcoming_rerank_ms": 688
    }
   },
   {
@@ -751,15 +751,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13136 Para 18",
-   "topScore": 0.007974867354998192,
-   "ms": 1258,
+   "topScore": 0.0059829440286163224,
+   "ms": 536,
    "timings": {
-    "keyword_ms": 1,
+    "keyword_ms": 3,
     "upcoming_keyword_ms": 0,
-    "embed_ms": 14,
-    "upcoming_embed_ms": 37,
-    "upcoming_rerank_ms": 1039,
-    "rerank_ms": 1242
+    "embed_ms": 21,
+    "upcoming_embed_ms": 44,
+    "rerank_ms": 393,
+    "upcoming_rerank_ms": 489
    }
   },
   {
@@ -770,15 +770,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13147 Para 168",
-   "topScore": 0.04328038272192931,
-   "ms": 1138,
+   "topScore": 0.03244496009811806,
+   "ms": 631,
    "timings": {
-    "keyword_ms": 5,
-    "upcoming_keyword_ms": 1,
-    "embed_ms": 30,
-    "upcoming_embed_ms": 47,
-    "upcoming_rerank_ms": 934,
-    "rerank_ms": 1103
+    "keyword_ms": 3,
+    "upcoming_keyword_ms": 0,
+    "embed_ms": 15,
+    "upcoming_embed_ms": 29,
+    "rerank_ms": 441,
+    "upcoming_rerank_ms": 598
    }
   },
   {
@@ -789,15 +789,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 49",
-   "topScore": 0.991434197203141,
-   "ms": 910,
+   "topScore": 0.9920595985275671,
+   "ms": 520,
    "timings": {
-    "keyword_ms": 3,
+    "keyword_ms": 4,
     "upcoming_keyword_ms": 0,
-    "embed_ms": 29,
-    "upcoming_embed_ms": 50,
-    "upcoming_rerank_ms": 719,
-    "rerank_ms": 878
+    "embed_ms": 34,
+    "upcoming_embed_ms": 52,
+    "rerank_ms": 364,
+    "upcoming_rerank_ms": 464
    }
   },
   {
@@ -808,15 +808,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 66",
-   "topScore": 0.16177882988967762,
-   "ms": 1454,
+   "topScore": 0.2776197232266502,
+   "ms": 790,
    "timings": {
     "keyword_ms": 4,
     "upcoming_keyword_ms": 1,
-    "embed_ms": 15,
-    "upcoming_embed_ms": 31,
-    "upcoming_rerank_ms": 1379,
-    "rerank_ms": 1435
+    "embed_ms": 14,
+    "upcoming_embed_ms": 28,
+    "rerank_ms": 584,
+    "upcoming_rerank_ms": 758
    }
   },
   {
@@ -827,15 +827,15 @@
    "leaked": false,
    "withdrawnFound": null,
    "top1": "13141 Para 6",
-   "topScore": 0.9926445392574149,
-   "ms": 1050,
+   "topScore": 0.9942249140899332,
+   "ms": 585,
    "timings": {
-    "keyword_ms": 3,
+    "keyword_ms": 1,
     "upcoming_keyword_ms": 0,
-    "embed_ms": 31,
-    "upcoming_embed_ms": 50,
-    "upcoming_rerank_ms": 849,
-    "rerank_ms": 1015
+    "embed_ms": 13,
+    "upcoming_embed_ms": 30,
+    "rerank_ms": 426,
+    "upcoming_rerank_ms": 554
    }
   }
  ]
