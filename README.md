@@ -2,7 +2,9 @@
 
 A retrieval-augmented generation (RAG) assistant over the Reserve Bank of India's **Master Directions for commercial banks**. Every claim in an answer cites the exact paragraph, and the assistant knows **which version of a rule was in force on any date**.
 
-> Status: the live demo is private while we ask RBI for permission to cache and link its pages (see [Data and terms](#data-and-terms)). The code is open.
+**Project page:** https://niyam-three.vercel.app
+
+> Status: the project page is public. The app itself stays private until RBI permits caching and linking its pages (see [Data and terms](#data-and-terms)). The code is open.
 
 ## Why this corpus
 
@@ -41,12 +43,12 @@ rbi.org.in ──► fetch ──► parse ──► chunk + dedupe + date ─�
 
 ## Evaluation
 
-`evals/questions.json` holds 40 hand-written questions. Every expected source was checked by reading the paragraph: factual, everyday wording, Hinglish, as-of-date, not-yet-in-force, withdrawn-circular and out-of-scope questions. Retrieval and answers are scored separately.
+`evals/questions.json` holds 41 hand-written questions. Every expected source was checked by reading the paragraph: factual, everyday wording, Hinglish, as-of-date, not-yet-in-force, withdrawn-circular and out-of-scope questions. Retrieval and answers are scored separately.
 
 | Retrieval config | hit@1 | hit@5 | MRR | everyday wording hit@5 | Hinglish hit@5 |
 |---|---|---|---|---|---|
 | Keyword (BM25) only | 46% | 66% | 0.56 | 33% | 50% |
-| Hybrid + rerank + rewrite | _running_ | | | | |
+| Hybrid + rerank + rewrite | _not measured yet_ | | | | |
 
 ```bash
 npx tsx evals/retrieval.mts keyword
@@ -65,7 +67,7 @@ node --env-file=.env.local --import tsx pipeline/embed.mts
 npm run dev
 ```
 
-Needs `ANTHROPIC_API_KEY` for query rewriting and answers. Without AI services the app still works in a degraded mode: keyword search and sources, no generated answer.
+Set `NIYAM_DEMO=on` to run the app; without it the site shows only the project page. Needs `ANTHROPIC_API_KEY` for query rewriting and answers. Without AI services the app still works in a degraded mode: keyword search and sources, no generated answer.
 
 ## Limitations
 
