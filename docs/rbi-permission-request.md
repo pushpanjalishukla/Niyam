@@ -24,4 +24,4 @@ Thank you for your time.
 Yours faithfully,
 [Your name]
 [Phone number]
-[GitHub: https://github.com/pushpanjalishukla/niyam]
+[GitHub: https://github.com/pushpanjalishukla/Niyam]

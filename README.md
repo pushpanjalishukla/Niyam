@@ -1,10 +1,24 @@
 # Niyam: ask the RBI rulebook
 
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)
+
 A retrieval-augmented generation (RAG) assistant over the Reserve Bank of India's **Master Directions for commercial banks**. Every claim in an answer cites the exact paragraph, and the assistant knows **which version of a rule was in force on any date**.
 
 **Project page:** https://niyam-three.vercel.app
 
-> Status: the project page is public. The app itself stays private until RBI permits caching and linking its pages (see [Data and terms](#data-and-terms)). The code is open.
+> **Status:** the public page is only a project page. The working app stays private until RBI gives permission to cache its text and link to its pages (see [Data and terms](#data-and-terms)). The code can be read here.
+
+## Contents
+
+- [Why this corpus](#why-this-corpus)
+- [Free by default](#free-by-default)
+- [How it works](#how-it-works)
+- [Evaluation](#evaluation)
+- [Project structure](#project-structure)
+- [Run locally](#run-locally)
+- [Limitations](#limitations)
+- [Data and terms](#data-and-terms)
+- [Author](#author)
 
 ## Why this corpus
 
@@ -24,14 +38,14 @@ Niyam runs with no paid services and no API keys:
 - **Questions** in Hinglish or everyday English are mapped to RBI's terms with word lists (`lib/rewrite-free.ts`).
 - **Answers** quote the best matching sentences word for word (`lib/answer-free.ts`). Nothing is generated.
 
-Setting `ANTHROPIC_API_KEY` switches the question rewriting and the answers to Claude. Setting `EMBED_MODEL` and `RERANK_MODEL` to the Voyage models switches search to Vercel AI Gateway. The steps below describe that version where the two differ; it has not been measured yet.
+Two optional upgrades use paid services: Claude for question rewriting and answers, and Voyage models through Vercel AI Gateway for search. Neither has been measured yet. [Run locally](#run-locally) lists the settings.
 
-## The pipeline in five minutes
+## How it works
 
 ```
-rbi.org.in ──► fetch ──► parse ──► chunk + dedupe + date ──► embed ──► hybrid search ──► rerank ──► cited answer
-               (polite,   (HTML →    (paragraph-level,        (Voyage,  (BM25 + vectors,   (Voyage    (Claude, search_result
-                cached)    units)     validity spans)           int8)     RRF, as-of filter) rerank)   blocks with citations)
+rbi.org.in ─► fetch    ─► parse   ─► chunk + dedupe + date ─► embed       ─► hybrid search       ─► rerank   ─► cited answer
+              (polite,    (HTML →    (paragraph-level,        (bge-small,    (BM25 + vectors,       (MiniLM)    (quoted sentences
+               cached)     units)     validity spans)          int8)          RRF, as-of filter)                 with sources)
 ```
 
 **1. Fetch** (`pipeline/fetch.mts`). Downloads every Master Direction for commercial banks, **every previous version** of each, and RBI's list of withdrawn circulars. One request at a time with a pause between them; old versions are cached forever, current pages are refreshed.
@@ -41,15 +55,17 @@ rbi.org.in ──► fetch ──► parse ──► chunk + dedupe + date ─�
 **3. Chunk, dedupe and date** (`pipeline/chunk.mts`).
 - *Chunk by structure, not character count*: one chunk per paragraph; long paragraphs split at their sub-clauses; tables split by rows with the header repeated.
 - *Dedupe across versions*: an unchanged paragraph is stored once with the date ranges it was in force. **12,939 paragraph pieces across 82 versions collapse to 5,145 unique chunks**; 448 of them changed at some point.
-- *Dedupe across directions*: MinHash finds boilerplate repeated in many directions ("Repeal and saving", "Application of other laws") — 17 groups that retrieval collapses to one result.
+- *Dedupe across directions*: MinHash finds boilerplate repeated in many directions ("Repeal and saving", "Application of other laws"). There are 17 such groups, and retrieval collapses each to one result.
 - *Commencement and repeal*: start dates are read from each direction's commencement clause; a small hand-verified map (`data/supersessions.json`) records which direction repeals which.
 - Some older versions exist only as PDF. Their text is back-filled from the next version, except paragraphs whose footnotes say they were inserted later, which keep their real start date.
 
-**4. Embed** (`pipeline/embed.mts`). Voyage embeddings through Vercel AI Gateway, cached by content hash so re-indexing only embeds changed paragraphs, stored as int8 (≈5 MB). `data/manifest.json` versions the corpus, chunker, embedding model and prompts together.
+**4. Embed** (`pipeline/embed.mts`). `bge-small-en-v1.5` turns each chunk into a vector on your own machine. Vectors are cached by content hash, so re-indexing only embeds changed paragraphs, and stored as int8. `data/manifest.json` versions the corpus, chunker, embedding model and prompts together.
 
-**5. Retrieve** (`lib/search.ts`). A small model (Claude Haiku) rewrites the question into RBI's own wording (and translates Hinglish). BM25 and vector search each return 50 candidates, fused with Reciprocal Rank Fusion, filtered to what was in force on the as-of date, near-duplicates collapsed, then a reranker keeps the best five.
+**5. Retrieve** (`lib/search.ts`). Word lists (`lib/rewrite-free.ts`) turn everyday English and Hinglish into RBI's own wording. BM25 and vector search each return 50 candidates, fused with Reciprocal Rank Fusion, filtered to what was in force on the as-of date, near-duplicates collapsed, then a reranker keeps the best five.
 
-**6. Answer** (`lib/answer.ts`, `lib/pipeline.ts`). If the best reranker score is below a calibrated threshold, Niyam says it doesn't know, without calling the large model. Otherwise Claude Opus writes the answer from the paragraphs passed as `search_result` blocks, so **citations come from the API**, pointing at the exact sub-clause. Answers stream; frequent questions are cached; every request logs one JSON line, including the ones that found nothing useful.
+**6. Answer** (`lib/pipeline.ts`, `lib/answer-free.ts`). If the best reranker score is below a calibrated threshold, Niyam says it doesn't know. Otherwise it quotes the best matching sentences with their sources. Answers stream; repeated questions are cached; every answered or declined question logs one JSON line.
+
+**With Claude** (`lib/rewrite.ts`, `lib/answer.ts`). When `ANTHROPIC_API_KEY` is set, a small Claude model rewrites the question and a larger one writes the answer from the same paragraphs. They are passed as `search_result` blocks, so **citations come from the API**, pointing at the exact sub-clause.
 
 ## Evaluation
 
@@ -62,7 +78,9 @@ rbi.org.in ──► fetch ──► parse ──► chunk + dedupe + date ─�
 | Fresh questions (12, never used for tuning) | Keyword (BM25) only | 33% | 58% | 0.40 |
 | | Free pipeline | 67% | 92% | 0.78 |
 
-The word lists were written with the main set in view, so the fresh set is the fairer number; both are small. Read by eye, 6 of the 12 fresh questions got a useful quoted answer, 5 got "I don't know" and 1 quoted the wrong rule.
+The word lists were written with the main set in view, so the fresh set is the fairer number; both are small. Read by eye, 6 of the 12 fresh questions got a useful quoted answer, 5 got "I don't know" and 1 quoted the wrong rule. Saved results are in `evals/results/`.
+
+These commands need the built index from [Run locally](#run-locally):
 
 ```bash
 npx tsx evals/retrieval.mts keyword
@@ -70,19 +88,48 @@ REWRITE=free npx tsx evals/retrieval.mts hybrid+rerank
 SET=holdout npx tsx evals/answers.mts          # read the answers
 ```
 
-## Run it yourself
+## Project structure
+
+```
+app/         project page, question box and the /api/ask route
+lib/         search, reranking, question rewriting, answers, withdrawn-circular lookup
+pipeline/    fetch, parse, chunk and embed steps, plus two inspection helpers
+evals/       test questions, scoring scripts and saved results
+scripts/     model download, key setup and smoke tests
+data/        two small committed files; the pipeline writes the rest here (git-ignored)
+docs/        draft permission request to RBI
+```
+
+## Run locally
+
+Needs Node.js 22 or later. No API keys are required.
 
 ```bash
+git clone https://github.com/pushpanjalishukla/Niyam.git
+cd Niyam
 npm install
 npx tsx pipeline/fetch.mts      # ~140 polite requests to rbi.org.in
 npx tsx pipeline/parse.mts
 npx tsx pipeline/chunk.mts
-sh scripts/get-models.sh        # two free models, 57 MB
+bash scripts/get-models.sh      # two free models, 57 MB
 npx tsx pipeline/embed.mts      # about 5 minutes on a laptop
 NIYAM_DEMO=on npm run dev
 ```
 
-Without `NIYAM_DEMO=on` the site shows only the project page.
+Open http://localhost:3000. Without `NIYAM_DEMO=on` the site shows only the project page, which needs none of the pipeline steps. Please read [Data and terms](#data-and-terms) before hosting a copy of the working app.
+
+Optional settings go in `.env.local`:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `NIYAM_DEMO` | off | `on` shows the working app instead of the project page |
+| `ANTHROPIC_API_KEY` | none | Switches question rewriting and answers to Claude |
+| `ROUTER_MODEL` / `ANSWER_MODEL` | `claude-haiku-5-5` / `claude-opus-5-5` | Claude models for rewriting and answering |
+| `EMBED_MODEL` / `RERANK_MODEL` | local models | `voyage/voyage-4` and `voyage/rerank-2.5` switch search to Vercel AI Gateway, which needs its own credentials |
+| `MIN_RERANK_SCORE` | 0.35 | Below this score Niyam says "I don't know" |
+| `PER_IP_PER_HOUR` / `PER_DAY` | 30 / 1000 | Question limits per server instance |
+
+Next.js reads `.env.local` by itself; the pipeline scripts do not. After changing `EMBED_MODEL`, rebuild the index with `node --env-file=.env.local --import tsx pipeline/embed.mts`.
 
 ## Limitations
 
@@ -94,4 +141,10 @@ Without `NIYAM_DEMO=on` the site shows only the project page.
 
 ## Data and terms
 
-The repository contains code only. RBI's text is downloaded by the pipeline at build time and is not redistributed here. RBI's website terms require written permission to cache its contents or link to internal pages, so the public demo waits for that permission.
+The repository contains code, test questions and summary counts, not RBI's text. That text is downloaded by the pipeline at build time and is not redistributed here. RBI's website terms require written permission to cache its contents or link to internal pages, so the working app stays private until that permission is given. A draft of the request is in [docs/rbi-permission-request.md](docs/rbi-permission-request.md).
+
+## Author
+
+Built by **Pushpanjali Shukla** · [Website](https://www.pushpanjali.fun) · [LinkedIn](https://www.linkedin.com/in/pushpanjali-shukla-92a287226/) · [GitHub](https://github.com/pushpanjalishukla)
+
+Niyam is an independent project and is not affiliated with the Reserve Bank of India.
