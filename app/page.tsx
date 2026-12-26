@@ -27,8 +27,9 @@ export default function Page() {
         <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent">RBI Master Directions · Commercial Banks</p>
         <h1 className="mt-3 font-serif text-[2.6rem] leading-[1.05] sm:text-5xl">Ask the RBI rulebook.</h1>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
-          In November 2025 RBI withdrew 9,445 circulars and replaced them with consolidated Master Directions. Niyam answers only from
-          the {stats.directions} directions for commercial banks, cites the exact paragraph for every claim, and knows which version was in force on any date.
+          In November 2025 RBI withdrew 9,445 circulars and replaced them with consolidated Master Directions. Niyam is built to
+          answer only from the {stats.directions} directions for commercial banks, cite the exact paragraph for every claim, and know which version was in
+          force on any date.
         </p>
       </header>
 

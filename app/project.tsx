@@ -31,7 +31,7 @@ export function ProjectIntro() {
         </a>
       </div>
       <p className="mt-5 max-w-2xl rounded-xl border border-line bg-card px-4 py-3 text-[15px] leading-relaxed text-muted">
-        The working demo is private for now. It keeps a copy of RBI’s text, and RBI’s website terms ask for written permission first, so
+        The app itself is private for now. It keeps a copy of RBI’s text, and RBI’s website terms ask for written permission first, so
         this page describes the project without that text.
       </p>
 
