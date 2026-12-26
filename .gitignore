@@ -49,4 +49,5 @@ next-env.d.ts
 # RBI-derived text and vectors: rebuilt by the pipeline, not redistributed in the repo
 /data/*.json
 !/data/supersessions.json
+!/data/public-stats.json
 /data/vectors*.bin

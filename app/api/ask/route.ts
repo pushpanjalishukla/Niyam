@@ -1,3 +1,4 @@
+import { DEMO } from "@/lib/demo";
 import { ask, todayIST } from "@/lib/pipeline";
 
 // Node.js is the default runtime for route handlers (and `runtime` is not allowed with cacheComponents).
@@ -21,6 +22,7 @@ function limited(ip: string): string | null {
 }
 
 export async function POST(req: Request) {
+  if (!DEMO) return Response.json({ error: "The demo is private for now." }, { status: 403 });
   const body = await req.json().catch(() => null) as { question?: unknown; asOf?: unknown } | null;
   const question = typeof body?.question === "string" ? body.question.trim().slice(0, 500) : "";
   const asOf = typeof body?.asOf === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.asOf) ? body.asOf : undefined;
