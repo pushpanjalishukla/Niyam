@@ -16,6 +16,16 @@ On 28 November 2025 RBI withdrew **9,445 circulars** and replaced them with 244 
 - says **"I don't know"** when retrieval comes back weak, instead of guessing
 - handles everyday wording and **Hinglish** questions
 
+## Free by default
+
+Niyam runs with no paid services and no API keys:
+
+- **Search** uses two small open-source models inside the app: `bge-small-en-v1.5` (MIT) for vectors and `ms-marco-MiniLM-L-6-v2` (Apache 2.0) for reranking.
+- **Questions** in Hinglish or everyday English are mapped to RBI's terms with word lists (`lib/rewrite-free.ts`).
+- **Answers** quote the best matching sentences word for word (`lib/answer-free.ts`). Nothing is generated.
+
+Setting `ANTHROPIC_API_KEY` switches the question rewriting and the answers to Claude. Setting `EMBED_MODEL` and `RERANK_MODEL` to the Voyage models switches search to Vercel AI Gateway. The steps below describe that version where the two differ; it has not been measured yet.
+
 ## The pipeline in five minutes
 
 ```
@@ -45,14 +55,19 @@ rbi.org.in ──► fetch ──► parse ──► chunk + dedupe + date ─�
 
 `evals/questions.json` holds 41 hand-written questions. Every expected source was checked by reading the paragraph: factual, everyday wording, Hinglish, as-of-date, not-yet-in-force, withdrawn-circular and out-of-scope questions. Retrieval and answers are scored separately.
 
-| Retrieval config | hit@1 | hit@5 | MRR | everyday wording hit@5 | Hinglish hit@5 |
-|---|---|---|---|---|---|
-| Keyword (BM25) only | 46% | 66% | 0.56 | 33% | 50% |
-| Hybrid + rerank + rewrite | _not measured yet_ | | | | |
+| Question set | Retrieval | hit@1 | hit@5 | MRR |
+|---|---|---|---|---|
+| Main set (35 with a right paragraph) | Keyword (BM25) only | 46% | 66% | 0.56 |
+| | Free pipeline | 74% | 86% | 0.79 |
+| Fresh questions (12, never used for tuning) | Keyword (BM25) only | 33% | 58% | 0.40 |
+| | Free pipeline | 67% | 92% | 0.78 |
+
+The word lists were written with the main set in view, so the fresh set is the fairer number; both are small. Read by eye, 6 of the 12 fresh questions got a useful quoted answer, 5 got "I don't know" and 1 quoted the wrong rule.
 
 ```bash
 npx tsx evals/retrieval.mts keyword
-node --env-file=.env.local --import tsx evals/retrieval.mts hybrid+rerank
+REWRITE=free npx tsx evals/retrieval.mts hybrid+rerank
+SET=holdout npx tsx evals/answers.mts          # read the answers
 ```
 
 ## Run it yourself
@@ -62,18 +77,19 @@ npm install
 npx tsx pipeline/fetch.mts      # ~140 polite requests to rbi.org.in
 npx tsx pipeline/parse.mts
 npx tsx pipeline/chunk.mts
-vercel link && vercel env pull .env.local          # AI Gateway auth (OIDC)
-node --env-file=.env.local --import tsx pipeline/embed.mts
-npm run dev
+sh scripts/get-models.sh        # two free models, 57 MB
+npx tsx pipeline/embed.mts      # about 5 minutes on a laptop
+NIYAM_DEMO=on npm run dev
 ```
 
-Set `NIYAM_DEMO=on` to run the app; without it the site shows only the project page. Needs `ANTHROPIC_API_KEY` for query rewriting and answers. Without AI services the app still works in a degraded mode: keyword search and sources, no generated answer.
+Without `NIYAM_DEMO=on` the site shows only the project page.
 
 ## Limitations
 
 - Covers commercial banks only (not NBFCs, small finance banks, co-operative banks).
 - The capital adequacy direction and the annexes are published only as PDF and are not indexed yet.
 - Version history starts at the November 2025 consolidation; earlier circulars are only detected as withdrawn, not searched.
+- Unusual everyday wording can still miss; Niyam then says it doesn't know and lists the closest paragraphs.
 - Not legal advice.
 
 ## Data and terms
