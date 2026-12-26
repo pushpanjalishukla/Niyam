@@ -51,12 +51,12 @@ export async function* quoteAnswer(query: string, inForce: Hit[], soon: Hit[]): 
   for (const p of picked) {
     const h = used[p.hit];
     yield { type: "segment" };
+    if (last) yield { type: "text", text: "\n" }; // before the quote, so the source marker stays on its last line
     if (upcoming && !last) yield { type: "text", text: `Not in force yet. This rule starts ${h.doc.effectiveFrom ? `on ${fmt(h.doc.effectiveFrom)}` : "on a date not announced"}.\n` };
     if (source(p) !== last) yield { type: "text", text: `**${source(p)}** says:\n` };
     last = source(p);
     yield { type: "text", text: `${p.text.replace(/^\d+[A-Z]*\.\s+/, "")}${p.after.map((l) => `\n- ${l}`).join("")}` };
     yield { type: "citation", source: p.hit, cited: p.text };
-    yield { type: "text", text: "\n" };
   }
   yield { type: "done", stopReason: "end_turn", usage: { input: 0, output: 0 }, model: FREE_MODEL };
 }
